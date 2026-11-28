@@ -3,6 +3,11 @@
 // pagar lo que se quiera en Ko-fi. Mientras la app no tenga release pública sale como
 // «Próximamente», sin enlaces (el repo puede ser privado).
 //
+// Al lado, «Añadir a Obtainium»: la app de Android que sigue las releases de GitHub y avisa (o
+// actualiza) cuando sale una versión nueva. Va al repo, no al APK: Obtainium elige solo el APK de
+// cada release. Se enlaza su página de redirección oficial, que abre Obtainium si está instalado y,
+// si no, explica qué es y dónde conseguirlo.
+//
 // Al descargar se abre un aviso con los pasos para instalar, que es justo cuando hacen falta. Solo
 // cuando el enlace es el APK directo: si va a la página de releases, la visita se va de la web.
 import Icon from './Icon.astro';
@@ -24,6 +29,9 @@ const d = ui[lang].dialog;
 const releasesUrl = app.repo ? `https://github.com/${app.repo}/releases` : null;
 const apkUrl = release?.apkUrl ?? (releasesUrl && `${releasesUrl}/latest`);
 const canDownload = app.available && apkUrl;
+const obtainiumUrl = app.repo
+  ? `https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/${app.repo}`
+  : null;
 ---
 
 <div class="download-box" id="download">
@@ -41,6 +49,12 @@ const canDownload = app.available && apkUrl;
             {t.download}
           </a>
           {app.pay && <KofiButton lang={lang} />}
+          {obtainiumUrl && (
+            <a class="btn" href={obtainiumUrl} title={t.obtainiumHint}>
+              <Icon name="refresh" />
+              {t.obtainium}
+            </a>
+          )}
         </div>
         <p class="download-meta">
           {release && <span>{release.version}</span>}

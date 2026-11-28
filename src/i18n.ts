@@ -156,7 +156,7 @@ const es = {
       },
       {
         q: '¿Cómo se actualizan?',
-        a: 'Descarga la versión nueva e instálala encima de la anterior: tus datos se conservan. No desinstales para actualizar, porque desinstalar borra los datos de la app.',
+        a: 'Descarga la versión nueva e instálala encima de la anterior: tus datos se conservan. O añádelas a Obtainium, que te avisa y las actualiza desde GitHub. No desinstales para actualizar, porque desinstalar borra los datos de la app.',
       },
     ],
   },
@@ -169,6 +169,8 @@ const es = {
     fanTitle: 'Sin pagos',
     fanBody: 'Es un proyecto de fan: se descarga gratis y no acepta pagos.',
     download: 'Descargar APK',
+    obtainium: 'Añadir a Obtainium',
+    obtainiumHint: 'Obtainium sigue las releases de GitHub y te avisa cuando hay versión nueva',
     allVersions: 'Todas las versiones',
     code: 'Código',
     soonTitle: 'Próximamente',
@@ -234,7 +236,7 @@ const es = {
     topics: [
       {
         title: 'Actualizar',
-        body: 'Descarga la versión nueva e instálala encima de la anterior. Tus datos se conservan, porque todas las versiones van firmadas con la misma clave.',
+        body: 'Descarga la versión nueva e instálala encima de la anterior. Tus datos se conservan, porque todas las versiones van firmadas con la misma clave. Para que te avise solo, pulsa «Añadir a Obtainium» en la página de la app: Obtainium sigue las releases de GitHub y la actualiza.',
       },
       {
         title: 'No desinstales para actualizar',
@@ -464,7 +466,7 @@ const en: Strings = {
       },
       {
         q: 'How do I update them?',
-        a: 'Download the new version and install it on top of the old one: your data is kept. Do not uninstall to update, because uninstalling deletes the app’s data.',
+        a: 'Download the new version and install it on top of the old one: your data is kept. Or add them to Obtainium, which tells you about new versions and updates them from GitHub. Do not uninstall to update, because uninstalling deletes the app’s data.',
       },
     ],
   },
@@ -476,6 +478,8 @@ const en: Strings = {
     fanTitle: 'No payments',
     fanBody: 'It is a fan project: free to download, and it does not accept payments.',
     download: 'Download APK',
+    obtainium: 'Add to Obtainium',
+    obtainiumHint: 'Obtainium follows the GitHub releases and tells you when there is a new version',
     allVersions: 'All versions',
     code: 'Code',
     soonTitle: 'Coming soon',
@@ -541,7 +545,7 @@ const en: Strings = {
     topics: [
       {
         title: 'Updating',
-        body: 'Download the new version and install it on top of the old one. Your data is kept, because every version is signed with the same key.',
+        body: 'Download the new version and install it on top of the old one. Your data is kept, because every version is signed with the same key. To be told automatically, tap “Add to Obtainium” on the app’s page: Obtainium follows the GitHub releases and updates it.',
       },
       {
         title: 'Do not uninstall to update',
