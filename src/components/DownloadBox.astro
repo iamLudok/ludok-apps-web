@@ -14,7 +14,7 @@ import Icon from './Icon.astro';
 import KofiButton from './KofiButton.astro';
 import type { App } from '../apps';
 import { ui } from '../i18n';
-import type { Release } from '../lib/releases';
+import { apkHref, type Release } from '../lib/releases';
 import { formatDate, href, KOFI_URL, paths, type Lang } from '../site';
 
 interface Props {
@@ -27,7 +27,7 @@ const { app, lang, release } = Astro.props;
 const t = ui[lang].app;
 const d = ui[lang].dialog;
 const releasesUrl = app.repo ? `https://github.com/${app.repo}/releases` : null;
-const apkUrl = release?.apkUrl ?? (releasesUrl && `${releasesUrl}/latest`);
+const apkUrl = app.repo ? apkHref(app.repo, release) : null;
 const canDownload = app.available && apkUrl;
 const obtainiumUrl = app.repo
   ? `https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/${app.repo}`

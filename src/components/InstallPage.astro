@@ -3,7 +3,7 @@
 // el paso donde más gente se queda: por eso tiene página propia y la enlaza el aviso de descarga.
 import AppCard from './AppCard.astro';
 import Base from '../layouts/Base.astro';
-import { apps } from '../apps';
+import { listedApps } from '../apps';
 import { ui } from '../i18n';
 import { paths, type Lang } from '../site';
 
@@ -65,7 +65,7 @@ const t = ui[lang].install;
         <p>{t.ctaBody}</p>
       </div>
       <ul class="app-grid">
-        {apps.map((app) => <AppCard app={app} lang={lang} />)}
+        {listedApps.map((app) => <AppCard app={app} lang={lang} />)}
       </ul>
     </div>
   </section>

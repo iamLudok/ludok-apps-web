@@ -8,7 +8,7 @@ const es = {
   meta: {
     title: 'Ludok: apps para Android sin cuentas, con tus datos en tu móvil',
     description:
-      'Apps para Android gratis y de código abierto: viajes, series y libros, restaurantes, entradas, la cuadrilla, música y casa. Sin cuentas ni anuncios. Paga lo que quieras.',
+      'Apps para Android gratis y de código abierto: viajes, series y libros, tarjetas y entradas, la cuadrilla, música y casa. Sin cuentas ni anuncios. Paga lo que quieras.',
   },
   nav: {
     main: 'Principal',
@@ -16,6 +16,7 @@ const es = {
     pay: 'Paga lo que quieras',
     install: 'Instalar',
     faq: 'Preguntas',
+    blog: 'Blog',
     download: 'Descargar',
     github: 'Código en GitHub',
     theme: 'Cambiar entre tema claro y oscuro',
@@ -27,7 +28,7 @@ const es = {
     kicker: 'Gratis · Código abierto · Paga lo que quieras',
     title: 'Lo tuyo, en tu móvil.',
     titleMuted: 'Sin cuentas ni anuncios.',
-    lead: 'Apps para Android para apuntar lo que ves y lees, los países que has visitado, qué pides en cada restaurante o quién le debe qué a quién en la cuadrilla. Tus datos viven en tu móvil y en ningún otro sitio.',
+    lead: 'Apps para Android para apuntar lo que ves y lees, los países que has visitado, las tarjetas y entradas que guardas o quién le debe qué a quién en la cuadrilla. Tus datos viven en tu móvil y en ningún otro sitio.',
     primary: 'Ver las apps',
     secondary: 'Paga lo que quieras',
     note: `Android ${MIN_ANDROID} o superior · Interfaz en castellano`,
@@ -53,10 +54,17 @@ const es = {
     soon: 'Próximamente',
     free: 'Gratis',
     more: 'Ver la app',
+    download: 'Descargar APK',
+    downloadLabel: (name: string) => `Descargar el APK de ${name}`,
     installTitle: 'No están en Google Play',
     installBody:
       'Se instalan desde su APK, el fichero de instalación de Android. Es cosa de un minuto, y el permiso solo se da la primera vez.',
     installCta: 'Cómo instalar',
+  },
+  lab: {
+    kicker: 'Experimentos',
+    title: 'Laboratorio',
+    lead: 'Proyectos experimentales y para divertirse: un juego, una colección y lo que vaya saliendo.',
   },
   principles: {
     kicker: 'Cómo están hechas',
@@ -192,6 +200,7 @@ const es = {
     shotsTitle: 'Capturas',
     moreTitle: 'Más apps Ludok',
     website: (name: string) => `Más sobre ${name} en su web`,
+    github: (name: string) => `${name} en GitHub`,
   },
   dialog: {
     title: 'Tu descarga ha empezado',
@@ -259,6 +268,9 @@ const es = {
       title: 'Privacidad y aviso legal | Ludok',
       description:
         'Qué datos tratan esta web y las apps Ludok: ninguno propio. Sin cookies, sin analítica y sin anuncios.',
+      /** Con GoatCounter activado (GOATCOUNTER_URL en site.ts). */
+      descriptionAnalytics:
+        'Qué datos tratan esta web y las apps Ludok: ninguno propio. Visitas contadas de forma anónima, sin cookies y sin anuncios.',
     },
     kicker: 'Privacidad',
     title: 'Privacidad y aviso legal',
@@ -272,6 +284,8 @@ const es = {
       {
         title: 'Esta web',
         body: 'No usa cookies, ni analítica, ni publicidad, ni carga nada de otros sitios. Solo guarda en tu navegador si prefieres el tema claro o el oscuro. Está alojada en GitHub Pages, que puede registrar la dirección IP de las visitas por seguridad.',
+        analyticsBody:
+          'No usa cookies ni publicidad. Cuenta las visitas de forma anónima y sin cookies con GoatCounter: qué páginas se ven, desde qué web se llega, el navegador, el tamaño de pantalla y el país, sin guardar tu IP ni seguirte entre sitios. Solo guarda en tu navegador si prefieres el tema claro o el oscuro. Está alojada en GitHub Pages, que puede registrar la dirección IP de las visitas por seguridad.',
         link: {
           label: 'Declaración de privacidad de GitHub',
           href: 'https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement',
@@ -292,9 +306,33 @@ const es = {
       },
       {
         title: 'Marcas',
-        body: 'Android es una marca de Google LLC. Monster Energy es una marca registrada de su titular: Ludok Monster es un proyecto de fan sin relación con ella. Las demás marcas que se mencionan pertenecen a sus titulares.',
+        body: 'Android es una marca de Google LLC. Monster Energy es una marca registrada de su titular: Ludok Monster es un proyecto de fan sin relación con ella. Los DJ de Ludok Kick son parodias, sin relación con los artistas a los que guiñan. Las demás marcas que se mencionan pertenecen a sus titulares.',
       },
-    ] as { title: string; body: string; link?: { label: string; href: string } }[],
+    ] as { title: string; body: string; analyticsBody?: string; link?: { label: string; href: string } }[],
+  },
+  blog: {
+    meta: {
+      title: 'Blog: las apps Ludok frente a las de siempre | Ludok',
+      description:
+        'Comparativas honestas entre las apps Ludok y las más conocidas: TV Time, Goodreads, Letterboxd, AniList, Been y Google Wallet. Qué hace cada una, qué guarda y cuándo te conviene la otra.',
+    },
+    kicker: 'Blog',
+    title: 'Ludok frente a las de siempre',
+    lead: 'Comparativas con las apps que probablemente ya conoces. Sin trampas: también decimos cuándo te conviene más la otra.',
+    tag: 'Comparativa',
+    read: 'Leer la comparativa',
+    back: 'Todo el blog',
+    published: 'Publicado el',
+    updated: 'Actualizado el',
+    tableTitle: 'De un vistazo',
+    tableFeature: 'Qué',
+    sourcesTitle: 'Fuentes',
+    ctaTitle: (name: string) => `Prueba ${name}`,
+    ctaBody: 'Gratis, sin cuenta y con tus datos en tu móvil. Si te sirve, paga lo que quieras.',
+    ctaButton: (name: string) => `Ver ${name}`,
+    disclaimer: (rival: string) =>
+      `${rival} es una marca de su titular. Ludok no tiene relación con ella. Lo que se dice de ${rival} está comprobado en la fecha de publicación y puede cambiar: si ves algo que ya no es así, avisa por GitHub.`,
+    appTitle: 'Comparativas',
   },
   footer: {
     tagline: 'Apps para Android sin cuentas ni anuncios, con tus datos en tu móvil.',
@@ -314,7 +352,7 @@ const en: Strings = {
   meta: {
     title: 'Ludok: Android apps with no accounts, your data on your phone',
     description:
-      'Free and open source Android apps: travel, shows and books, restaurants, tickets, friends, music and home. No accounts, no ads. Pay what you want.',
+      'Free and open source Android apps: travel, shows and books, cards and tickets, friends, music and home. No accounts, no ads. Pay what you want.',
   },
   nav: {
     main: 'Main',
@@ -322,6 +360,7 @@ const en: Strings = {
     pay: 'Pay what you want',
     install: 'Install',
     faq: 'FAQ',
+    blog: 'Blog',
     download: 'Download',
     github: 'Code on GitHub',
     theme: 'Switch between light and dark theme',
@@ -333,7 +372,7 @@ const en: Strings = {
     kicker: 'Free · Open source · Pay what you want',
     title: 'Your stuff, on your phone.',
     titleMuted: 'No accounts, no ads.',
-    lead: 'Android apps to log what you watch and read, the countries you have visited, what you order at every restaurant or who owes whom among your friends. Your data lives on your phone and nowhere else.',
+    lead: 'Android apps to log what you watch and read, the countries you have visited, the cards and tickets you keep or who owes whom among your friends. Your data lives on your phone and nowhere else.',
     primary: 'See the apps',
     secondary: 'Pay what you want',
     note: `Android ${MIN_ANDROID} or later · Spanish interface`,
@@ -359,10 +398,17 @@ const en: Strings = {
     soon: 'Coming soon',
     free: 'Free',
     more: 'See the app',
+    download: 'Download APK',
+    downloadLabel: (name: string) => `Download the ${name} APK`,
     installTitle: 'They are not on Google Play',
     installBody:
       'You install them from their APK, the Android install file. It takes a minute, and you only grant the permission the first time.',
     installCta: 'How to install',
+  },
+  lab: {
+    kicker: 'Experiments',
+    title: 'Lab',
+    lead: 'Experimental projects, just for fun: a game, a collection and whatever comes next.',
   },
   principles: {
     kicker: 'How they are made',
@@ -501,6 +547,7 @@ const en: Strings = {
     shotsTitle: 'Screenshots',
     moreTitle: 'More Ludok apps',
     website: (name: string) => `More about ${name} on its website`,
+    github: (name: string) => `${name} on GitHub`,
   },
   dialog: {
     title: 'Your download has started',
@@ -568,6 +615,8 @@ const en: Strings = {
       title: 'Privacy and legal notice | Ludok',
       description:
         'What data this website and the Ludok apps handle: none of their own. No cookies, no analytics, no ads.',
+      descriptionAnalytics:
+        'What data this website and the Ludok apps handle: none of their own. Visits counted anonymously, no cookies, no ads.',
     },
     kicker: 'Privacy',
     title: 'Privacy and legal notice',
@@ -581,6 +630,8 @@ const en: Strings = {
       {
         title: 'This website',
         body: 'It uses no cookies, no analytics, no ads, and loads nothing from other sites. It only stores in your browser whether you prefer the light or the dark theme. It is hosted on GitHub Pages, which may log visitors’ IP addresses for security.',
+        analyticsBody:
+          'It uses no cookies and no ads. Visits are counted anonymously and without cookies with GoatCounter: which pages are viewed, which site you came from, the browser, the screen size and the country, without storing your IP or following you across sites. It only stores in your browser whether you prefer the light or the dark theme. It is hosted on GitHub Pages, which may log visitors’ IP addresses for security.',
         link: {
           label: 'GitHub General Privacy Statement',
           href: 'https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement',
@@ -601,9 +652,33 @@ const en: Strings = {
       },
       {
         title: 'Trademarks',
-        body: 'Android is a trademark of Google LLC. Monster Energy is a registered trademark of its owner: Ludok Monster is a fan project not affiliated with it. Other trademarks mentioned belong to their owners.',
+        body: 'Android is a trademark of Google LLC. Monster Energy is a registered trademark of its owner: Ludok Monster is a fan project not affiliated with it. The DJs in Ludok Kick are parodies, not affiliated with the artists they wink at. Other trademarks mentioned belong to their owners.',
       },
     ],
+  },
+  blog: {
+    meta: {
+      title: 'Blog: the Ludok apps versus the usual ones | Ludok',
+      description:
+        'Honest comparisons between the Ludok apps and the best known ones: TV Time, Goodreads, Letterboxd, AniList, Been and Google Wallet. What each one does, what it keeps and when the other one suits you better.',
+    },
+    kicker: 'Blog',
+    title: 'Ludok versus the usual ones',
+    lead: 'Comparisons with the apps you probably already know. No tricks: we also say when the other one suits you better.',
+    tag: 'Comparison',
+    read: 'Read the comparison',
+    back: 'All posts',
+    published: 'Published on',
+    updated: 'Updated on',
+    tableTitle: 'At a glance',
+    tableFeature: 'What',
+    sourcesTitle: 'Sources',
+    ctaTitle: (name: string) => `Try ${name}`,
+    ctaBody: 'Free, no account, and your data on your phone. If it helps you, pay what you want.',
+    ctaButton: (name: string) => `See ${name}`,
+    disclaimer: (rival: string) =>
+      `${rival} is a trademark of its owner. Ludok is not affiliated with it. What is said about ${rival} was checked on the publication date and may change: if you spot something that is no longer true, let us know on GitHub.`,
+    appTitle: 'Comparisons',
   },
   footer: {
     tagline: 'Android apps with no accounts and no ads, with your data on your phone.',

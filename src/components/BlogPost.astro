@@ -1,0 +1,120 @@
+---
+// Un artículo del blog, en el idioma que le pasen. Siempre la misma forma: entradilla, la tabla «De
+// un vistazo», las secciones, las fuentes y la llamada a probar la app. Los textos están en
+// src/blog/<slug>.ts.
+import Icon from './Icon.astro';
+import Base from '../layouts/Base.astro';
+import { apps } from '../apps';
+import type { Post } from '../blog';
+import { ui } from '../i18n';
+import { appPaths, AUTHOR, formatDate, GITHUB_URL, href, paths, postPaths, type Lang } from '../site';
+
+interface Props {
+  post: Post;
+  lang: Lang;
+}
+
+const { post, lang } = Astro.props;
+const t = ui[lang].blog;
+const text = post.text[lang];
+const app = apps.find((a) => a.slug === post.app);
+if (!app) throw new Error(`El artículo ${post.slug} habla de una app que no existe: ${post.app}`);
+
+const published = new Date(`${post.date}T00:00:00Z`);
+const updated = post.updated ? new Date(`${post.updated}T00:00:00Z`) : null;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: text.title,
+  description: text.description,
+  inLanguage: lang,
+  datePublished: post.date,
+  dateModified: post.updated ?? post.date,
+  author: { '@type': 'Person', name: AUTHOR, url: GITHUB_URL },
+  mainEntityOfPage: new URL(href(postPaths(post.slug)[lang]), Astro.site).toString(),
+};
+---
+
+<Base lang={lang} title={`${text.title} | Ludok`} description={text.description} paths={postPaths(post.slug)} current="blog" jsonLd={jsonLd}>
+  <article class="article post">
+    <a class="back" href={href(paths.blog[lang])}>
+      <Icon name="arrow" />
+      {t.back}
+    </a>
+    <span class="label">{t.tag}</span>
+    <h1>{text.title}</h1>
+    <p class="post-date">
+      {t.published} <time datetime={post.date}>{formatDate(published, lang)}</time>
+      {
+        updated && (
+          <>
+            {' · '}
+            {t.updated} <time datetime={post.updated}>{formatDate(updated, lang)}</time>
+          </>
+        )
+      }
+    </p>
+    <p class="article-desc">{text.lead}</p>
+
+    <h2 class="compare-title">{t.tableTitle}</h2>
+    <div class="compare-scroll">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th scope="col">{t.tableFeature}</th>
+            <th scope="col">{app.name}</th>
+            <th scope="col">{post.rival}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            text.table.map((row) => (
+              <tr>
+                <th scope="row">{row.feature}</th>
+                <td>{row.ludok}</td>
+                <td>{row.rival}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      {
+        text.sections.map((section) => (
+          <>
+            <h2>{section.title}</h2>
+            {section.body.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </>
+        ))
+      }
+    </div>
+
+    <aside class="card post-cta">
+      <h2>{t.ctaTitle(app.name)}</h2>
+      <p>{t.ctaBody}</p>
+      <a class="btn btn-primary" href={href(appPaths(app.slug)[lang])}>
+        {t.ctaButton(app.name)}
+        <Icon name="arrow" />
+      </a>
+    </aside>
+
+    <div class="prose post-sources">
+      <h2>{t.sourcesTitle}</h2>
+      <ul>
+        {
+          text.sources.map((source) => (
+            <li>
+              <a href={source.href}>{source.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="post-disclaimer">{t.disclaimer(post.rival)}</p>
+    </div>
+  </article>
+</Base>

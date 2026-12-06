@@ -2,8 +2,10 @@
 // La cinta de la portada: capturas reales de todas las apps, en móviles que pasan solos de lado a
 // lado. Va dos veces seguida para que el bucle no tenga costura; la segunda copia es solo visual.
 // Se para al pasar el ratón por encima, y con «reducir movimiento» se queda quieta y se desliza a mano.
+// Solo van las apps que salen en la web (no las ocultas) y con capturas de pie: las apaisadas de un
+// juego no caben en estos móviles.
 import AppIcon from './AppIcon.astro';
-import { apps } from '../apps';
+import { listedApps } from '../apps';
 import { appPaths, href, type Lang } from '../site';
 
 interface Props {
@@ -12,7 +14,9 @@ interface Props {
 
 const { lang } = Astro.props;
 // Dos capturas por app como mucho, intercaladas: si no, salen seguidas las cinco de Sound.
-const porApp = apps.map((app) => (app.text[lang].shots ?? []).slice(0, 2).map((shot) => ({ app, shot })));
+const porApp = listedApps
+  .filter((app) => !app.landscape)
+  .map((app) => (app.text[lang].shots ?? []).slice(0, 2).map((shot) => ({ app, shot })));
 const items = [0, 1].flatMap((ronda) => porApp.map((lista) => lista[ronda]).filter((item) => item !== undefined));
 ---
 

@@ -38,6 +38,10 @@ jobs:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
           # Con token la API de GitHub no se queda sin peticiones al leer las releases.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Analítica sin cookies, opcional: la variable del repo GOATCOUNTER_URL (Settings → Secrets
+          # and variables → Actions → Variables), por ejemplo https://ludok.goatcounter.com/count.
+          # Si no existe, llega vacía y la web sale sin el script.
+          PUBLIC_GOATCOUNTER_URL: ${{ vars.GOATCOUNTER_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

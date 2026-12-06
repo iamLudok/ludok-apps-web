@@ -595,6 +595,17 @@ figure {
   border-radius: 33px;
 }
 
+/* Tumbado, para las capturas apaisadas de un juego (1200x540). */
+.phone-landscape {
+  width: min(100%, var(--phone-w, 560px));
+  padding: 8px;
+  border-radius: 32px;
+}
+
+.phone-landscape img {
+  border-radius: 24px;
+}
+
 /* La pantalla de inicio de la portada: siempre oscura, como la de un móvil de verdad, con un fondo
    que se tiñe del morado de los iconos. */
 .home-screen .screen {
@@ -890,6 +901,90 @@ figure {
   transform: translateX(3px);
 }
 
+/* El catálogo de la portada, en tres columnas: así caben los dos botones de cada tarjeta. */
+.app-grid-wide {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+/* «Ver la app» es el enlace de la tarjeta (solo visual, el clic lo recoge el estirado);
+   «Descargar APK» es un enlace propio y tiene que quedar por encima. */
+.app-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-card-actions .btn {
+  min-height: 36px;
+  padding: 0 12px;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.app-card-actions .btn svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.15s;
+}
+
+.app-card:hover .app-card-actions .btn-primary svg {
+  transform: translateX(3px);
+}
+
+.app-card-actions a {
+  position: relative;
+  z-index: 1;
+  background: var(--surface);
+}
+
+.badge-soon {
+  min-height: 36px;
+  padding: 0 12px;
+  border-style: dashed;
+}
+
+/* ---------- Laboratorio ---------- */
+
+.lab-section {
+  padding-top: 0;
+}
+
+.lab-section .section-head h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+/* Más pequeñas y sobrias: sin relleno, el icono más pequeño y junto al nombre. */
+.app-card-lab {
+  gap: 12px;
+  padding: 20px;
+  background: transparent;
+}
+
+.app-card-lab .app-card-top {
+  justify-content: flex-start;
+  align-items: center;
+  gap: 14px;
+}
+
+.app-card-lab .app-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.app-card-lab h3 {
+  margin-top: 2px;
+  font-size: 1.0625rem;
+}
+
+.app-card-lab p {
+  font-size: 0.9rem;
+}
+
+.app-card-lab .app-card-actions a {
+  background: var(--bg);
+}
+
 /* ---------- página de una app ---------- */
 
 .back {
@@ -945,8 +1040,27 @@ figure {
   margin-top: 24px;
 }
 
-.app-hero .website {
+.app-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
   margin-top: 20px;
+}
+
+/* El icono de GitHub va delante: no se desplaza como la flecha. */
+.app-links .link:hover svg:first-child:not(:last-child) {
+  transform: none;
+}
+
+/* Con un móvil tumbado, la cabecera reparte el ancho a medias. */
+.hero-grid-wide {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+@media (max-width: 900px) {
+  .hero-grid-wide {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* El icono en grande, para las apps que aún no tienen capturas. */
@@ -1351,6 +1465,103 @@ figure {
   text-underline-offset: 3px;
 }
 
+/* ---------- blog ---------- */
+
+.post .back {
+  margin-bottom: 28px;
+}
+
+.post .label {
+  display: flex;
+}
+
+.post-date {
+  margin-top: 14px;
+  color: var(--faint);
+  font-size: 0.9rem;
+}
+
+.compare-title {
+  margin-top: 48px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* En pantallas estrechas la tabla se desliza de lado en vez de aplastar las columnas. */
+.compare-scroll {
+  margin-top: 18px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.compare {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.compare th,
+.compare td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.compare tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.compare thead th {
+  background: var(--surface);
+  font-weight: 650;
+}
+
+.compare tbody th {
+  width: 26%;
+  font-weight: 600;
+}
+
+.compare td {
+  color: var(--muted);
+}
+
+.compare td:nth-child(2) {
+  color: var(--fg);
+}
+
+.post-cta {
+  margin-top: 56px;
+}
+
+.post-cta h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.post-sources {
+  margin-top: 56px;
+  font-size: 0.95rem;
+}
+
+.post-sources ul {
+  padding-left: 1.2em;
+  list-style: disc;
+  color: var(--muted);
+}
+
+.post-sources li + li {
+  margin-top: 6px;
+}
+
+.post-disclaimer {
+  font-size: 0.875rem;
+}
+
 /* ---------- pie ---------- */
 
 .site-footer {
@@ -1679,6 +1890,55 @@ figure {
     --phone-w: 260px;
     display: block;
     margin: 32px auto 0;
+  }
+}
+
+/* ---------- galería de capturas apaisadas ---------- */
+
+.hero-visual .phone-landscape {
+  --phone-w: 600px;
+  transform: rotate(-2deg);
+}
+
+.shot-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px 40px;
+}
+
+.shot-gallery .phone {
+  --phone-w: 100%;
+  box-shadow:
+    0 0 0 1px #2c2c2c,
+    0 30px 60px rgb(0 0 0 / 0.35);
+}
+
+.shot-gallery .num {
+  display: block;
+  margin-top: 28px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+.shot-gallery h3 {
+  margin-top: 10px;
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.shot-gallery p {
+  max-width: 34rem;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+@media (max-width: 760px) {
+  .shot-gallery {
+    grid-template-columns: 1fr;
+    gap: 48px;
   }
 }
 

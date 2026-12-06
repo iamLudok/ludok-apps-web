@@ -41,6 +41,11 @@ export interface AppText {
   needs?: string[];
   /** Un aviso que tiene que verse sí o sí, encima de todo lo demás. */
   note?: string;
+  /**
+   * Los puntos de «Qué sale de tu móvil», si no valen los de todas (i18n.ts): por ejemplo, para
+   * una app sin copia a Nextcloud.
+   */
+  privacyPoints?: string[];
   /** Las tres primeras van en abanico en la cabecera, y todas en el recorrido. */
   shots?: Shot[];
   /** Una torre va en la cabecera; una lata, en su propia franja. */
@@ -64,6 +69,16 @@ export interface App {
   platforms: string[];
   /** Su web propia, si la tiene: sale un enlace en su página. */
   website?: string;
+  /**
+   * Su cuenta u organización de GitHub, si no es la del repo: sale un enlace en su página aunque
+   * la app no esté publicada (a diferencia del repo, que puede ser privado).
+   */
+  githubUrl?: string;
+  /**
+   * Si las capturas son apaisadas (un juego en horizontal): van en un móvil tumbado, a 1200x540,
+   * y no salen en la cinta de la portada, que es de móviles de pie.
+   */
+  landscape?: boolean;
   /** El tipo de app para los buscadores (schema.org/applicationCategory). */
   schemaCategory: string;
   text: Record<Lang, AppText>;

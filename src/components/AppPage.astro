@@ -3,17 +3,24 @@
 // solo la llaman. Los textos están en src/apps/<app>.ts; la versión, el tamaño y el APK salen de su
 // última release de GitHub, al compilar.
 //
-// La cabecera enseña lo más vistoso que tenga la app: su torre en 3D, sus capturas en abanico o,
-// si no hay nada, su icono en grande. Con dos capturas o más, debajo va el recorrido por la app.
+// La cabecera enseña lo más vistoso que tenga la app: su torre en 3D, sus capturas en abanico (o
+// un móvil tumbado, si son apaisadas) o, si no hay nada, su icono en grande. Con dos capturas o más,
+// debajo va el recorrido por la app; con capturas apaisadas, una galería.
+//
+// Al compartirla sale su propia imagen (pages/og/), con su nombre, su icono y una captura.
 import AppCard from './AppCard.astro';
 import AppIcon from './AppIcon.astro';
 import DownloadBox from './DownloadBox.astro';
 import Icon from './Icon.astro';
 import Monster3D from './Monster3D.astro';
+import PostCard from './PostCard.astro';
 import PhoneFan from './PhoneFan.astro';
+import Phone from './Phone.astro';
+import ShotGallery from './ShotGallery.astro';
 import Story from './Story.astro';
 import Base from '../layouts/Base.astro';
-import { otherApps, type App } from '../apps';
+import { isHidden, otherApps, type App } from '../apps';
+import { postsForApp } from '../blog';
 import { ui } from '../i18n';
 import { latestRelease } from '../lib/releases';
 import { appPaths, AUTHOR, GITHUB_URL, href, MIN_ANDROID, paths, type Lang } from '../site';
@@ -31,6 +38,9 @@ const shots = text.shots ?? [];
 const torre = text.scenes?.find((scene) => scene.modo === 'torre');
 const lata = text.scenes?.find((scene) => scene.modo === 'lata');
 const needs = [t.needsPhone, ...(text.needs ?? [])];
+const privacyPoints = text.privacyPoints ?? t.privacyPoints;
+const landscape = Boolean(app.landscape);
+const appPosts = postsForApp(app.slug);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -65,9 +75,12 @@ const jsonLd = {
   paths={appPaths(app.slug)}
   current="app"
   jsonLd={jsonLd}
+  image={`/og/${lang}/${app.slug}.png`}
+  imageAlt={`${app.name}: ${text.tagline}`}
+  noindex={isHidden(app)}
 >
   <section class="hero app-hero">
-    <div class="wrap hero-grid">
+    <div class:list={['wrap', 'hero-grid', { 'hero-grid-wide': landscape }]}>
       <div>
         <a class="back" href={`${href(paths.home[lang])}#apps`}>
           <Icon name="arrow" />
@@ -87,11 +100,21 @@ const jsonLd = {
         <DownloadBox app={app} lang={lang} release={release} />
         {text.note && <p class="note">{text.note}</p>}
         {
-          app.website && (
-            <a class="link website" href={app.website}>
-              {t.website(app.name)}
-              <Icon name="arrow" />
-            </a>
+          (app.website || app.githubUrl) && (
+            <div class="app-links">
+              {app.website && (
+                <a class="link" href={app.website}>
+                  {t.website(app.name)}
+                  <Icon name="arrow" />
+                </a>
+              )}
+              {app.githubUrl && (
+                <a class="link" href={app.githubUrl}>
+                  <Icon name="github" />
+                  {t.github(app.name)}
+                </a>
+              )}
+            </div>
           )
         }
       </div>
@@ -99,6 +122,8 @@ const jsonLd = {
         {
           torre ? (
             <Monster3D modo="torre" lang={lang} label={torre.label} />
+          ) : landscape && shots[0] ? (
+            <Phone slug={app.slug} image={shots[0].image} alt={shots[0].alt} eager landscape />
           ) : shots.length > 0 ? (
             <PhoneFan slug={app.slug} shots={shots} />
           ) : (
@@ -122,7 +147,11 @@ const jsonLd = {
             </span>
             <h2>{t.storyTitle(app.name)}</h2>
           </div>
-          <Story slug={app.slug} shots={shots} />
+          {landscape ? (
+            <ShotGallery slug={app.slug} shots={shots} />
+          ) : (
+            <Story slug={app.slug} shots={shots} />
+          )}
         </div>
       </section>
     )
@@ -173,7 +202,7 @@ const jsonLd = {
           <p>{text.privacy}</p>
           <ul class="checks">
             {
-              t.privacyPoints.map((point) => (
+              privacyPoints.map((point) => (
                 <li>
                   <Icon name="check" />
                   {point}
@@ -191,6 +220,21 @@ const jsonLd = {
       </div>
     </div>
   </section>
+
+  {
+    appPosts.length > 0 && (
+      <section class="section" id="compare">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <h2>{ui[lang].blog.appTitle}</h2>
+          </div>
+          <ul class="app-grid">
+            {appPosts.map((post) => <PostCard post={post} lang={lang} />)}
+          </ul>
+        </div>
+      </section>
+    )
+  }
 
   <section class="section" id="more">
     <div class="wrap">

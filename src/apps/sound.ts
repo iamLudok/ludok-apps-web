@@ -10,8 +10,10 @@ const sound: App = {
   available: false,
   pay: true,
   platforms: ['Android', 'Android Auto', 'Linux', 'Windows'],
-  // Cuando su web esté publicada, pon aquí su dirección (website: 'https://…') y saldrá un enlace
-  // en su página.
+  // Mientras no haya release pública, su página enlaza solo a su web y a la organización de GitHub:
+  // el repo de la app es privado y sus releases darían 404.
+  website: 'https://ludok-sound.vercel.app/',
+  githubUrl: 'https://github.com/Ludok-Sound',
   schemaCategory: 'MultimediaApplication',
   text: {
     es: {

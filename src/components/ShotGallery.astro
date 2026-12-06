@@ -1,0 +1,27 @@
+---
+// El recorrido de una app con capturas apaisadas (un juego en horizontal): el recorrido de siempre
+// (Story) pide un móvil de pie fijo a un lado, y uno tumbado no cabe. Aquí cada captura va en su
+// móvil tumbado, con su título y su texto debajo, en dos columnas (una en pantallas estrechas).
+import Phone from './Phone.astro';
+import type { Shot } from '../apps/types';
+
+interface Props {
+  slug: string;
+  shots: Shot[];
+}
+
+const { slug, shots } = Astro.props;
+---
+
+<ol class="shot-gallery">
+  {
+    shots.map((shot, i) => (
+      <li data-reveal style={`--delay: ${(i % 2) * 80}ms`}>
+        <Phone slug={slug} image={shot.image} alt={shot.alt} landscape />
+        <span class="num">{String(i + 1).padStart(2, '0')}</span>
+        <h3>{shot.title}</h3>
+        <p>{shot.body}</p>
+      </li>
+    ))
+  }
+</ol>

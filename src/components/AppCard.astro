@@ -1,36 +1,77 @@
 ---
 // La tarjeta de una app en el catálogo y en «Más apps». Toda la tarjeta lleva a su página: el enlace
 // está en el nombre y se estira por encima de la tarjeta, así que se lee como un solo enlace.
+//
+// En la portada (actions) lleva además dos botones: «Ver la app», que es el mismo enlace de la
+// tarjeta (solo visual), y «Descargar APK», un enlace propio que queda por encima del estirado y va
+// directo al APK de la última release, el mismo que el botón de su ficha. Sin release pública, en
+// su lugar va «Próximamente», sin enlace. Las del Laboratorio (compact) son más pequeñas y sobrias.
 import AppIcon from './AppIcon.astro';
 import Icon from './Icon.astro';
 import type { App } from '../apps';
 import { ui } from '../i18n';
+import { apkHref, latestRelease } from '../lib/releases';
 import { appPaths, href, type Lang } from '../site';
 
 interface Props {
   app: App;
   lang: Lang;
+  actions?: boolean;
+  compact?: boolean;
 }
 
-const { app, lang } = Astro.props;
+const { app, lang, actions = false, compact = false } = Astro.props;
 const t = ui[lang].catalog;
 const text = app.text[lang];
+const canDownload = app.available && app.repo;
+const apkUrl = actions && canDownload && app.repo ? apkHref(app.repo, await latestRelease(app.repo)) : null;
 ---
 
-<li class="app-card">
+<li class:list={['app-card', { 'app-card-lab': compact }]}>
   <div class="app-card-top">
     <AppIcon slug={app.slug} />
-    {!app.available && <span class="badge">{t.soon}</span>}
+    {compact && (
+      <div class="app-card-name">
+        <span class="label">{text.category}</span>
+        <h3>
+          <a href={href(appPaths(app.slug)[lang])}>{app.name}</a>
+        </h3>
+      </div>
+    )}
+    {!actions && !app.available && <span class="badge">{t.soon}</span>}
   </div>
-  <div>
-    <span class="label">{text.category}</span>
-    <h3>
-      <a href={href(appPaths(app.slug)[lang])}>{app.name}</a>
-    </h3>
-  </div>
+  {
+    !compact && (
+      <div>
+        <span class="label">{text.category}</span>
+        <h3>
+          <a href={href(appPaths(app.slug)[lang])}>{app.name}</a>
+        </h3>
+      </div>
+    )
+  }
   <p>{text.tagline}</p>
-  <span class="link" aria-hidden="true">
-    {t.more}
-    <Icon name="arrow" />
-  </span>
+  {
+    actions ? (
+      <div class="app-card-actions">
+        <span class="btn btn-primary btn-sm" aria-hidden="true">
+          {t.more}
+          <Icon name="arrow" />
+        </span>
+        {apkUrl ? (
+          <a class="btn btn-sm" href={apkUrl} aria-label={t.downloadLabel(app.name)}>
+            <Icon name="download" />
+            {t.download}
+          </a>
+        ) : (
+          <span class="badge badge-soon">{t.soon}</span>
+        )}
+      </div>
+    ) : (
+      <span class="link" aria-hidden="true">
+        {t.more}
+        <Icon name="arrow" />
+      </span>
+    )
+  }
 </li>

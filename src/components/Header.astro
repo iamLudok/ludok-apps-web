@@ -32,6 +32,9 @@ const downloadHref = current === 'app' ? '#download' : `${home}#apps`;
         {t.install}
       </a>
       <a href={`${home}#faq`}>{t.faq}</a>
+      <a href={href(paths.blog[lang])} aria-current={current === 'blog' ? 'page' : undefined}>
+        {t.blog}
+      </a>
     </nav>
     <div class="header-tools">
       <button class="icon-btn theme-toggle" type="button" aria-label={t.theme} title={t.theme}>

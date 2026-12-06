@@ -3,7 +3,7 @@
 // con HTML y no es una captura, así que una app nueva sale sola en cuanto entra en src/apps/. Cada
 // icono lleva a la página de su app, como si se abriese.
 import AppIcon from './AppIcon.astro';
-import { apps } from '../apps';
+import { listedApps } from '../apps';
 import { ui } from '../i18n';
 import { appPaths, href, type Lang } from '../site';
 
@@ -30,7 +30,7 @@ const t = ui[lang].hero;
     <nav class="launcher" aria-label={t.screenLabel}>
       <ul>
         {
-          apps.map((app) => (
+          listedApps.map((app) => (
             <li>
               <a href={href(appPaths(app.slug)[lang])}>
                 <AppIcon slug={app.slug} />

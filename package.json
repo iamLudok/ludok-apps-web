@@ -13,10 +13,12 @@
   },
   "dependencies": {
     "astro": "7.4.1",
+    "sharp": "^0.35.6",
     "three": "^0.186.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.7",
     "@types/three": "^0.186.0",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"

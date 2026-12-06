@@ -1,0 +1,32 @@
+---
+// La portada del blog, en el idioma que le pasen: una tarjeta por artículo, con el icono de su app.
+import PostCard from './PostCard.astro';
+import Base from '../layouts/Base.astro';
+import { posts } from '../blog';
+import { ui } from '../i18n';
+import { paths, type Lang } from '../site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].blog;
+---
+
+<Base lang={lang} title={t.meta.title} description={t.meta.description} paths={paths.blog} current="blog">
+  <section class="page-head">
+    <div class="wrap">
+      <span class="label">{t.kicker}</span>
+      <h1>{t.title}</h1>
+      <p>{t.lead}</p>
+    </div>
+  </section>
+  <section class="section section-first">
+    <div class="wrap">
+      <ul class="app-grid">
+        {posts.map((post) => <PostCard post={post} lang={lang} />)}
+      </ul>
+    </div>
+  </section>
+</Base>

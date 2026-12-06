@@ -1,6 +1,6 @@
 ---
-// Pie: marca, todas las apps y los recursos (instalar, pagar, GitHub, privacidad).
-import { apps } from '../apps';
+// Pie: marca, todas las apps y los recursos (instalar, pagar, blog, GitHub, privacidad).
+import { listedApps } from '../apps';
 import { ui } from '../i18n';
 import { appPaths, AUTHOR, GITHUB_URL, href, PORTFOLIO_URL, KOFI_URL, paths, type Lang } from '../site';
 
@@ -27,7 +27,7 @@ const year = new Date().getFullYear();
         <h2 id="footer-apps">{t.footer.apps}</h2>
         <ul class="footer-apps">
           {
-            apps.map((app) => (
+            listedApps.map((app) => (
               <li>
                 <a href={href(appPaths(app.slug)[lang])}>{app.name}</a>
               </li>
@@ -40,6 +40,7 @@ const year = new Date().getFullYear();
         <ul>
           <li><a href={href(paths.install[lang])}>{t.nav.install}</a></li>
           <li><a href={`${home}#pay`}>{t.nav.pay}</a></li>
+          <li><a href={href(paths.blog[lang])}>{t.nav.blog}</a></li>
           {KOFI_URL && <li><a href={KOFI_URL}>Ko-fi</a></li>}
           <li><a href={GITHUB_URL}>GitHub</a></li>
           <li><a href={PORTFOLIO_URL}>Portfolio</a></li>

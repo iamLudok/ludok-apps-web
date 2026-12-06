@@ -18,6 +18,14 @@ interface GithubRelease {
   assets: { name: string; size: number; browser_download_url: string }[];
 }
 
+/**
+ * Adónde lleva «Descargar APK», en la ficha y en la tarjeta de la portada: el APK de la última
+ * release o, si GitHub no respondió al compilar, la página de esa release.
+ */
+export function apkHref(repo: string, release: Release | null): string {
+  return release?.apkUrl ?? `https://github.com/${repo}/releases/latest`;
+}
+
 // Varias páginas piden la misma release (la app en los dos idiomas): una sola petición por repo.
 const cache = new Map<string, Promise<Release | null>>();
 

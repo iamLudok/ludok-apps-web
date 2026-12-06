@@ -1,9 +1,10 @@
 ---
 // Privacidad y aviso legal, en el idioma que le pasen. Corta a propósito: la web no recoge nada, y
-// lo que sí hacen otros (GitHub al servirla, Ko-fi al cobrar) se dice con su enlace.
+// lo que sí hacen otros (GitHub al servirla, Ko-fi al cobrar) se dice con su enlace. Si GoatCounter
+// está activado (GOATCOUNTER_URL), lo dice: cuenta visitas de forma anónima y sin cookies.
 import Base from '../layouts/Base.astro';
 import { ui } from '../i18n';
-import { paths, type Lang } from '../site';
+import { GOATCOUNTER_URL, paths, type Lang } from '../site';
 
 interface Props {
   lang: Lang;
@@ -11,9 +12,11 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui[lang].privacy;
+const analytics = Boolean(GOATCOUNTER_URL);
+const description = analytics ? t.meta.descriptionAnalytics : t.meta.description;
 ---
 
-<Base lang={lang} title={t.meta.title} description={t.meta.description} paths={paths.privacy} current="privacy">
+<Base lang={lang} title={t.meta.title} description={description} paths={paths.privacy} current="privacy">
   <article class="article">
     <span class="label">{t.kicker}</span>
     <h1>{t.title}</h1>
@@ -23,7 +26,7 @@ const t = ui[lang].privacy;
         t.sections.map((section) => (
           <>
             <h2>{section.title}</h2>
-            <p>{section.body}</p>
+            <p>{analytics && section.analyticsBody ? section.analyticsBody : section.body}</p>
             {section.link && (
               <p>
                 <a href={section.link.href}>{section.link.label}</a>

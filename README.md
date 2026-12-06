@@ -42,6 +42,8 @@ src/site.ts           links, routes and KOFI_URL
 src/i18n.ts           every text on the site, except each app's own
 src/apps/<app>.ts     each app: texts in both languages, repo, whether it can be downloaded, whether it takes payments
 src/apps/index.ts     the list and order of the apps
+src/blog/<slug>.ts    each blog post (a comparison): texts in both languages, table and sources
+src/blog/index.ts     the list and order of the posts
 src/lib/releases.ts   each app's latest release, read from GitHub at build time
 src/components/       page templates (Home, AppPage, InstallPage, PrivacyPage) and pieces
 public/img/<app>/     screenshots
@@ -57,6 +59,9 @@ scripts/og.html       the share image (public/og.png)
   the release automatically.
 - **A new version of an app**: nothing to do. The Action rebuilds the site every day and picks up
   the latest release.
+- **A new blog post**: copy a file in `src/blog/`, change its texts and add it to `src/blog/index.ts`.
+  It shows up on the blog, in the sitemap and on its app's page. Keep the claims about the other app
+  backed by its sources, with the date they were checked.
 - **Screenshots**: 600×1228 WebP, cropped without the status bar, in `public/img/<app>/`, plus an
   entry in the app file's `shots` with its title and text. The first three fan out in the page
   header; with two or more, the page gets the walkthrough (a pinned phone that changes screen as
@@ -64,8 +69,13 @@ scripts/og.html       the share image (public/og.png)
 - **Ludok Monster 3D**: `npm run assets:monster` reads the app (`../Ludok Monster`, without
   touching it), places the tower with the app's own code and copies only the models and labels it
   needs to `public/monster3d/`. Run it again when the app gets new cans.
-- **Adding an app**: copy a file in `src/apps/`, add it to `src/apps/index.ts`, and add its icon
-  (the content of `logo/<app>.svg`, without the background) to `src/components/AppIcon.astro`.
+- **Adding an app**: copy a file in `src/apps/`, add it to the right list in `src/apps/index.ts`
+  (`mainApps`, `labApps` for the Lab section, or `hiddenApps` to keep its page off every list and the
+  sitemap), and add its icon (the content of `logo/<app>.svg`, without the background) to
+  `src/apps/icons.ts`. Its share image (`/og/<lang>/<app>.png`) is generated at build time.
+- **Analytics** (optional): set the repo variable `GOATCOUNTER_URL` (e.g.
+  `https://<code>.goatcounter.com/count`) and the site loads GoatCounter, cookie-free. Without it,
+  nothing is loaded and the privacy page says there are no analytics.
 - **Share image**: after changing `scripts/og.html`, regenerate it with
   `chromium-browser --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=public/og.png scripts/og.html`.
 

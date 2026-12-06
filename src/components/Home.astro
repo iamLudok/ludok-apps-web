@@ -7,7 +7,7 @@ import Icon from './Icon.astro';
 import KofiButton from './KofiButton.astro';
 import Showreel from './Showreel.astro';
 import Base from '../layouts/Base.astro';
-import { apps } from '../apps';
+import { labApps, listedApps, mainApps } from '../apps';
 import { ui } from '../i18n';
 import { GITHUB_URL, href, KOFI_URL, paths, type Lang } from '../site';
 
@@ -50,7 +50,7 @@ const t = ui[lang];
   <div class="wrap">
     <ul class="facts">
       <li>
-        <strong>{apps.length}</strong>
+        <strong>{listedApps.length}</strong>
         <span>{t.facts.apps}</span>
       </li>
       {
@@ -82,8 +82,8 @@ const t = ui[lang];
         <h2>{t.catalog.title}</h2>
         <p>{t.catalog.lead}</p>
       </div>
-      <ul class="app-grid">
-        {apps.map((app) => <AppCard app={app} lang={lang} />)}
+      <ul class="app-grid app-grid-wide">
+        {mainApps.map((app) => <AppCard app={app} lang={lang} actions />)}
       </ul>
       <div class="need">
         <div>
@@ -95,6 +95,19 @@ const t = ui[lang];
           <Icon name="arrow" />
         </a>
       </div>
+    </div>
+  </section>
+
+  <section class="section lab-section" id="lab">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="label"><span class="dot"></span>{t.lab.kicker}</span>
+        <h2>{t.lab.title}</h2>
+        <p>{t.lab.lead}</p>
+      </div>
+      <ul class="app-grid app-grid-wide">
+        {labApps.map((app) => <AppCard app={app} lang={lang} actions compact />)}
+      </ul>
     </div>
   </section>
 
