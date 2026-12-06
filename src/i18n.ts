@@ -314,7 +314,7 @@ const es = {
     meta: {
       title: 'Blog: las apps Ludok frente a las de siempre | Ludok',
       description:
-        'Comparativas honestas entre las apps Ludok y las más conocidas: TV Time, Goodreads, Letterboxd, AniList, Been y Google Wallet. Qué hace cada una, qué guarda y cuándo te conviene la otra.',
+        'Comparativas honestas entre las apps Ludok y las más conocidas: TV Time, Goodreads, Letterboxd, AniList, Been, Google Wallet y Tricount. Qué hace cada una, qué guarda y cuándo te conviene la otra.',
     },
     kicker: 'Blog',
     title: 'Ludok frente a las de siempre',
@@ -660,7 +660,7 @@ const en: Strings = {
     meta: {
       title: 'Blog: the Ludok apps versus the usual ones | Ludok',
       description:
-        'Honest comparisons between the Ludok apps and the best known ones: TV Time, Goodreads, Letterboxd, AniList, Been and Google Wallet. What each one does, what it keeps and when the other one suits you better.',
+        'Honest comparisons between the Ludok apps and the best known ones: TV Time, Goodreads, Letterboxd, AniList, Been, Google Wallet and Tricount. What each one does, what it keeps and when the other one suits you better.',
     },
     kicker: 'Blog',
     title: 'Ludok versus the usual ones',
