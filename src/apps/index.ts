@@ -11,8 +11,6 @@
 import been from './been';
 import count from './count';
 import home from './home';
-import kick from './kick';
-import monster from './monster';
 import sound from './sound';
 import taste from './taste';
 import time from './time';
@@ -23,7 +21,7 @@ export type { App } from './types';
 
 export const mainApps: App[] = [been, time, wallet, sound, home];
 export const labApps: App[] = [];
-export const hiddenApps: App[] = [taste, count, monster, kick];
+export const hiddenApps: App[] = [taste, count];
 
 /** Las que salen en la web: catálogo, Laboratorio, menús, cinta y sitemap. */
 export const listedApps: App[] = [...mainApps, ...labApps];

@@ -66,9 +66,6 @@ scripts/og.html       the share image (public/og.png)
   entry in the app file's `shots` with its title and text. The first three fan out in the page
   header; with two or more, the page gets the walkthrough (a pinned phone that changes screen as
   you scroll). The first two of each app also appear in the home page strip.
-- **Ludok Monster 3D**: `npm run assets:monster` reads the app (`../Ludok Monster`, without
-  touching it), places the tower with the app's own code and copies only the models and labels it
-  needs to `public/monster3d/`. Run it again when the app gets new cans.
 - **Adding an app**: copy a file in `src/apps/`, add it to the right list in `src/apps/index.ts`
   (`mainApps`, `labApps` for the Lab section, or `hiddenApps` to keep its page off every list and the
   sitemap), and add its icon (the content of `logo/<app>.svg`, without the background) to
@@ -89,9 +86,6 @@ change.
 ## License
 
 The code is distributed under the **MIT License**. See [LICENSE](LICENSE) for the full text.
-
-The Monster Energy can labels and models in `public/monster3d/` are not covered by the license:
-"Monster Energy" and its can designs are trademarks of their owners.
 
 ---
 

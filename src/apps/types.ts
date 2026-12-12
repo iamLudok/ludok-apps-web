@@ -18,15 +18,6 @@ export interface Shot {
   body: string;
 }
 
-/** Un visor 3D de Ludok Monster (components/Monster3D.astro). */
-export interface Scene3D {
-  modo: 'torre' | 'lata';
-  title: string;
-  body: string;
-  /** Para lectores de pantalla: qué se ve. */
-  label: string;
-}
-
 export interface AppText {
   /** Lo que va tras «Ludok X:» en el título de la página. En minúscula: va tras los dos puntos. */
   title: string;
@@ -48,8 +39,6 @@ export interface AppText {
   privacyPoints?: string[];
   /** Las tres primeras van en abanico en la cabecera, y todas en el recorrido. */
   shots?: Shot[];
-  /** Una torre va en la cabecera; una lata, en su propia franja. */
-  scenes?: Scene3D[];
 }
 
 export interface App {

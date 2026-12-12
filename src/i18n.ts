@@ -188,7 +188,6 @@ const es = {
     featuresTitle: 'Qué hace',
     storyKicker: 'Por dentro',
     storyTitle: (name: string) => `Así es ${name}`,
-    kicker3d: 'En 3D',
     privacyTitle: 'Qué sale de tu móvil',
     privacyPoints: [
       'Sin cuentas, sin analítica y sin anuncios.',
@@ -306,7 +305,7 @@ const es = {
       },
       {
         title: 'Marcas',
-        body: 'Android es una marca de Google LLC. Monster Energy es una marca registrada de su titular: Ludok Monster es un proyecto de fan sin relación con ella. Los DJ de Ludok Kick son parodias, sin relación con los artistas a los que guiñan. Las demás marcas que se mencionan pertenecen a sus titulares.',
+        body: 'Android es una marca de Google LLC. Las demás marcas que se mencionan pertenecen a sus titulares.',
       },
     ] as { title: string; body: string; analyticsBody?: string; link?: { label: string; href: string } }[],
   },
@@ -535,7 +534,6 @@ const en: Strings = {
     featuresTitle: 'What it does',
     storyKicker: 'Inside',
     storyTitle: (name: string) => `This is ${name}`,
-    kicker3d: 'In 3D',
     privacyTitle: 'What leaves your phone',
     privacyPoints: [
       'No accounts, no analytics and no ads.',
@@ -652,7 +650,7 @@ const en: Strings = {
       },
       {
         title: 'Trademarks',
-        body: 'Android is a trademark of Google LLC. Monster Energy is a registered trademark of its owner: Ludok Monster is a fan project not affiliated with it. The DJs in Ludok Kick are parodies, not affiliated with the artists they wink at. Other trademarks mentioned belong to their owners.',
+        body: 'Android is a trademark of Google LLC. Other trademarks mentioned belong to their owners.',
       },
     ],
   },

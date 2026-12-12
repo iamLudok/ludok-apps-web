@@ -3,7 +3,7 @@
 // solo la llaman. Los textos están en src/apps/<app>.ts; la versión, el tamaño y el APK salen de su
 // última release de GitHub, al compilar.
 //
-// La cabecera enseña lo más vistoso que tenga la app: su torre en 3D, sus capturas en abanico (o
+// La cabecera enseña lo más vistoso que tenga la app: sus capturas en abanico (o
 // un móvil tumbado, si son apaisadas) o, si no hay nada, su icono en grande. Con dos capturas o más,
 // debajo va el recorrido por la app; con capturas apaisadas, una galería.
 //
@@ -12,7 +12,6 @@ import AppCard from './AppCard.astro';
 import AppIcon from './AppIcon.astro';
 import DownloadBox from './DownloadBox.astro';
 import Icon from './Icon.astro';
-import Monster3D from './Monster3D.astro';
 import PostCard from './PostCard.astro';
 import PhoneFan from './PhoneFan.astro';
 import Phone from './Phone.astro';
@@ -35,8 +34,6 @@ const t = ui[lang].app;
 const text = app.text[lang];
 const release = app.available && app.repo ? await latestRelease(app.repo) : null;
 const shots = text.shots ?? [];
-const torre = text.scenes?.find((scene) => scene.modo === 'torre');
-const lata = text.scenes?.find((scene) => scene.modo === 'lata');
 const needs = [t.needsPhone, ...(text.needs ?? [])];
 const privacyPoints = text.privacyPoints ?? t.privacyPoints;
 const landscape = Boolean(app.landscape);
@@ -120,9 +117,7 @@ const jsonLd = {
       </div>
       <div class="hero-visual">
         {
-          torre ? (
-            <Monster3D modo="torre" lang={lang} label={torre.label} />
-          ) : landscape && shots[0] ? (
+          landscape && shots[0] ? (
             <Phone slug={app.slug} image={shots[0].image} alt={shots[0].alt} eager landscape />
           ) : shots.length > 0 ? (
             <PhoneFan slug={app.slug} shots={shots} />
@@ -174,24 +169,6 @@ const jsonLd = {
       </ul>
     </div>
   </section>
-
-  {
-    lata && (
-      <section class="section band-dark showcase-3d" id="lata-3d">
-        <div class="wrap showcase-3d-grid">
-          <div class="section-head" data-reveal>
-            <span class="label">
-              <span class="dot" />
-              {t.kicker3d}
-            </span>
-            <h2>{lata.title}</h2>
-            <p>{lata.body}</p>
-          </div>
-          <Monster3D modo="lata" lang={lang} label={lata.label} />
-        </div>
-      </section>
-    )
-  }
 
   <section class="section" id="privacy">
     <div class="wrap privacy-grid">
