@@ -3,7 +3,8 @@
 //
 // - mainApps: las de uso diario, las del catálogo de la portada.
 // - labApps: el Laboratorio, proyectos experimentales y para divertirse. Tienen su ficha como las
-//   demás, pero en la portada van en su propia sección, con tarjetas más sobrias.
+//   demás, pero en la portada van en su propia sección, con tarjetas más sobrias. Si está vacía,
+//   la sección no sale.
 // - hiddenApps: retiradas de momento. Su ficha se sigue compilando (los enlaces que ya circulan no
 //   se rompen) pero con noindex, y no salen en ninguna lista, menú, cinta ni en el sitemap. Para
 //   recuperar una, basta con pasarla a otra lista.
@@ -20,9 +21,9 @@ import wallet from './wallet';
 
 export type { App } from './types';
 
-export const mainApps: App[] = [been, time, wallet, count, sound, home];
-export const labApps: App[] = [monster, kick];
-export const hiddenApps: App[] = [taste];
+export const mainApps: App[] = [been, time, wallet, sound, home];
+export const labApps: App[] = [];
+export const hiddenApps: App[] = [taste, count, monster, kick];
 
 /** Las que salen en la web: catálogo, Laboratorio, menús, cinta y sitemap. */
 export const listedApps: App[] = [...mainApps, ...labApps];

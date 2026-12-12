@@ -8,7 +8,7 @@ const es = {
   meta: {
     title: 'Ludok: apps para Android sin cuentas, con tus datos en tu móvil',
     description:
-      'Apps para Android gratis y de código abierto: viajes, series y libros, tarjetas y entradas, la cuadrilla, música y casa. Sin cuentas ni anuncios. Paga lo que quieras.',
+      'Apps para Android gratis y de código abierto: viajes, series y libros, tarjetas y entradas, música y casa. Sin cuentas ni anuncios. Paga lo que quieras.',
   },
   nav: {
     main: 'Principal',
@@ -28,7 +28,7 @@ const es = {
     kicker: 'Gratis · Código abierto · Paga lo que quieras',
     title: 'Lo tuyo, en tu móvil.',
     titleMuted: 'Sin cuentas ni anuncios.',
-    lead: 'Apps para Android para apuntar lo que ves y lees, los países que has visitado, las tarjetas y entradas que guardas o quién le debe qué a quién en la cuadrilla. Tus datos viven en tu móvil y en ningún otro sitio.',
+    lead: 'Apps para Android para apuntar lo que ves y lees, los países que has visitado o las tarjetas y entradas que guardas. Tus datos viven en tu móvil y en ningún otro sitio.',
     primary: 'Ver las apps',
     secondary: 'Paga lo que quieras',
     note: `Android ${MIN_ANDROID} o superior · Interfaz en castellano`,
@@ -314,7 +314,7 @@ const es = {
     meta: {
       title: 'Blog: las apps Ludok frente a las de siempre | Ludok',
       description:
-        'Comparativas honestas entre las apps Ludok y las más conocidas: TV Time, Goodreads, Letterboxd, AniList, Been, Google Wallet y Tricount. Qué hace cada una, qué guarda y cuándo te conviene la otra.',
+        'Comparativas honestas entre las apps Ludok y las más conocidas: TV Time, Goodreads, Letterboxd, AniList, Been y Google Wallet. Qué hace cada una, qué guarda y cuándo te conviene la otra.',
     },
     kicker: 'Blog',
     title: 'Ludok frente a las de siempre',
@@ -352,7 +352,7 @@ const en: Strings = {
   meta: {
     title: 'Ludok: Android apps with no accounts, your data on your phone',
     description:
-      'Free and open source Android apps: travel, shows and books, cards and tickets, friends, music and home. No accounts, no ads. Pay what you want.',
+      'Free and open source Android apps: travel, shows and books, cards and tickets, music and home. No accounts, no ads. Pay what you want.',
   },
   nav: {
     main: 'Main',
@@ -372,7 +372,7 @@ const en: Strings = {
     kicker: 'Free · Open source · Pay what you want',
     title: 'Your stuff, on your phone.',
     titleMuted: 'No accounts, no ads.',
-    lead: 'Android apps to log what you watch and read, the countries you have visited, the cards and tickets you keep or who owes whom among your friends. Your data lives on your phone and nowhere else.',
+    lead: 'Android apps to log what you watch and read, the countries you have visited or the cards and tickets you keep. Your data lives on your phone and nowhere else.',
     primary: 'See the apps',
     secondary: 'Pay what you want',
     note: `Android ${MIN_ANDROID} or later · Spanish interface`,
@@ -660,7 +660,7 @@ const en: Strings = {
     meta: {
       title: 'Blog: the Ludok apps versus the usual ones | Ludok',
       description:
-        'Honest comparisons between the Ludok apps and the best known ones: TV Time, Goodreads, Letterboxd, AniList, Been, Google Wallet and Tricount. What each one does, what it keeps and when the other one suits you better.',
+        'Honest comparisons between the Ludok apps and the best known ones: TV Time, Goodreads, Letterboxd, AniList, Been and Google Wallet. What each one does, what it keeps and when the other one suits you better.',
     },
     kicker: 'Blog',
     title: 'Ludok versus the usual ones',
